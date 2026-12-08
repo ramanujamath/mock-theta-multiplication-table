@@ -1,5 +1,6 @@
 # Mock theta functions and the Erdős multiplication table
 
+Paper by Sarvananda (sarvananda.badrika@proton.me).
 
 - [Paper (PDF)](paper/mock-theta-lacunarity.pdf)
 - [LaTeX source](paper/mock-theta-lacunarity.tex)
