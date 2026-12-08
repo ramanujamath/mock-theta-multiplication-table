@@ -1,0 +1,435 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\one}{\mathbf 1}
+
+\title[Mock theta functions and divisors near the square root]{Mock theta functions and the Erd\H{o}s multiplication table}
+\author{}
+\subjclass[2020]{11F37, 11N25, 11P81, 33D15}
+\keywords{Mock theta functions, lacunary series, divisors in intervals, multiplication table problem}
+
+\begin{document}
+\begin{abstract}
+We show that six of the third order mock theta functions, multiplied by natural infinite products, have coefficients given by sums of a real character over the divisors of an integer $D$ below a multiple of $\sqrt D$. As a consequence these series are lacunary, at a rate governed by the Erd\H{o}s multiplication table problem: for each of $f,\phi,\psi,\omega,\nu,\rho$ the number of nonzero coefficients up to $x$ has exact order $x(\log x)^{-\delta}(\log\log x)^{-3/2}$ with $\delta=1-\frac{1+\log\log2}{\log2}=0.0860\ldots$. This follows from a general theorem on truncated divisor sums of real characters. For $(q;q)_\infty\nu(q)$ we show that the almost alternating sign pattern suggested by numerical data of Kalita, Kundu, Storzer and Wang does not persist, and we confirm their observation that the coefficients take every integer value infinitely often.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A power series is \emph{lacunary} if almost all of its coefficients vanish. Serre \cite{Serre} showed that a holomorphic modular form of integral weight at least $2$ is lacunary if and only if it is a linear combination of cusp forms with complex multiplication. Outside the modular world there is the series $\sigma(q)$ from Ramanujan's lost notebook, which Andrews, Dyson and Hickerson \cite{ADH} proved to be lacunary by means of the arithmetic of $\mathbb Q(\sqrt6)$. A further mechanism is the scarcity of integers with a divisor close to their square root. Chen \cite{Chen} used it to show that the coefficients of a certain half Lerch sum vanish almost always, and Tian and Zhou \cite{TZ} extended this to a family of half Appell sums. In those examples the coefficients count divisors in an interval. Here we show that third order mock theta functions, multiplied by infinite products, are lacunary for a related reason. Now the coefficients are sums of a real character over many divisors, and cancellation plays an essential part.
+
+Let
+\[
+\nu(q)=\sum_{n\ge0}\frac{q^{n(n+1)}}{(-q;q^2)_{n+1}},\quad
+\psi(q)=\sum_{n\ge1}\frac{q^{n^2}}{(q;q^2)_n},\quad
+\omega(q)=\sum_{n\ge0}\frac{q^{2n(n+1)}}{(q;q^2)_{n+1}^2},
+\]
+\[
+\rho(q)=\sum_{n\ge0}\frac{q^{2n(n+1)}(q;q^2)_{n+1}}{(q^3;q^6)_{n+1}},\quad
+f(q)=\sum_{n\ge0}\frac{q^{n^2}}{(-q;q)_n^2},\quad \phi(q)=\sum_{n\ge0}\frac{q^{n^2}}{(-q^2;q^2)_n}.
+\]
+Write $\chi_{-4}=\leg{-4}{\cdot}$, $\chi_{-8}=\leg{-8}{\cdot}$, and for a real character $\chi$ set
+\[
+S_\chi(D)=\sum_{\substack{d\mid D\\ 3d^2<D}}\chi(d),\qquad
+S^*_\chi(D)=2S_\chi(D)+\sum_{3d^2=D}\chi(d).
+\]
+
+\begin{theorem}\label{thm:formulas}
+We have
+\begin{align}
+(q;q)_\infty\,\nu(q)&=\sum_{n\ge0}(-1)^nS^*_{\chi_{-8}}(8n+3)\,q^n,\label{eq:nu}\\
+(q^4;q^4)_\infty\,\psi(q)&=\sum_{n\ge1}S_{\chi_{-8}}(8n+1)\,q^n,\label{eq:psi}\\
+(q^2;q^2)_\infty\,\omega(q)&=\sum_{n\ge0}S^*_{\chi_{-4}}(4n+3)\,q^n.\label{eq:om}
+\end{align}
+\end{theorem}
+
+Similar but longer formulas hold for $\rho$, $f$ and $\phi$; see Section \ref{sec:formulas}. Throughout, $\delta=1-\frac{1+\log\log2}{\log2}$, and $N_F(x)$ is the number of $n\le x$ for which the $n$th coefficient of $F$ is nonzero.
+
+\begin{theorem}\label{thm:sharp}
+Let $F$ be any of the six series
+\[
+(q;q)_\infty f(q),\quad (q;q)_\infty\phi(q),\quad (q^4;q^4)_\infty\psi(q),\quad (q^2;q^2)_\infty\omega(q),\quad (q;q)_\infty\nu(q),\quad (q^2;q^2)_\infty\rho(q).
+\]
+Then, for large $x$,
+\[
+N_F(x)\asymp\frac{x}{(\log x)^{\delta}(\log\log x)^{3/2}}.
+\]
+In particular $F$ is lacunary.
+\end{theorem}
+
+This is a consequence of a general result on characters, which may be of independent interest.
+
+\begin{theorem}\label{thm:char}
+Let $\chi$ be a nonprincipal real character and let $0<\kappa<1$. The number of $D\le x$ with $\sum_{d\mid D,\ d^2<\kappa D}\chi(d)\ne0$ is $\asymp_{\chi,\kappa}x(\log x)^{-\delta}(\log\log x)^{-3/2}$ for large $x$.
+\end{theorem}
+
+Kalita, Kundu, Storzer and Wang \cite{KKSW} consider, for $k\ge2$, the series
+\[
+v^{\{k\}}(q)=(q;q)_\infty\sum_{n\ge1}\frac{q^{n(n-1)}}{(-q;q^k)_n}.
+\]
+For $k=2$ the series is $(q;q)_\infty\nu(q)$. They ask whether, for almost all $n$ and even $k$, the $k$ coefficients starting at $q^n$ contain equally many positive and negative terms. For $k=2$ their plots indicate an almost alternating pattern, meaning that consecutive coefficients have opposite signs for almost all $n$.
+
+\begin{corollary}\label{cor:KKSW}
+Let $V(n)$ be the coefficient of $q^n$ in $(q;q)_\infty\nu(q)$. Then $V(n)=V(n+1)=0$ for almost all $n$. In particular, $V(n)$ and $V(n+1)$ have opposite signs only for a set of $n$ of density zero. On the other hand, $V$ takes every integer value infinitely often.
+\end{corollary}
+
+So the almost alternating pattern does not persist for $k=2$, and the question above has an affirmative answer only in the degenerate sense that almost all blocks contain no positive and no negative terms.
+
+The density of nonzero coefficients decays very slowly, which explains why an alternating pattern is visible for small $n$.
+
+The upper bound in Theorem \ref{thm:char} starts from a pairing: if a prime $\ell$ with $\chi(\ell)=-1$ divides $D$ exactly once, then the divisors $d$ and $\ell d$ cancel, except near the cut-off. So a nonzero sum forces $D/\ell$ to have a divisor in an interval $(y/\ell,y]$. Since $\ell$ is not bounded, we need a form of Ford's theorem \cite{Ford} for integers without small prime factors. For intervals $(y,2y]$ such a result, uniform and sharp, is due to Ford \cite{FordRough}. We need longer intervals $(ye^{-\sigma},y]$ with $\sigma\asymp\log\ell$, and covering them by dyadic intervals would lose a factor of about $\log\ell$, which is too much. We therefore prove a suitable upper bound in Proposition \ref{prop:rough}, deducing it from Ford's original theorem. The lower bound follows the strategy of \cite{Ford2}, with two changes. First, cancellation among divisors has to be excluded; we do this by observing that a step function with a jump is nonzero on at least one side of the jump. Secondly, the estimate for uniform order statistics is replaced by a short cyclic rotation argument. An analogous result for $\sum_{d\mid n,\,d\le y}\mu(d)$ is stated as an unpublished theorem of Ford in \cite[Theorem 7.7]{FordNotes}. Moments of sums of real characters over the divisors in a dyadic interval are studied in \cite{GKM}.
+
+\section{Exact formulas}\label{sec:formulas}
+
+The starting point is the classical identity (a limiting case of the Watson--Whipple transformation; see \cite{Watson,HM})
+\begin{equation}\label{eq:g3}
+\sum_{n\ge0}\frac{q^{n(n+1)}}{(x;q)_{n+1}(q/x;q)_{n+1}}=\frac1{(q;q)_\infty}\sum_{n\in\Z}\frac{(-1)^nq^{3n(n+1)/2}}{1-xq^n}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem \ref{thm:formulas}]
+\emph{The function $\nu$.} Take $x=iq^{1/2}$ in \eqref{eq:g3}; the left side becomes $\nu(q)$. Put $y=q^{n+1/2}$ and pair $n$ with $-n-1$. Since
+\[
+\frac1{1-iy}-\frac1{1-i/y}=\frac{1-y^2}{1+y^2},
+\]
+we get
+\[
+(q;q)_\infty\nu(q)=\sum_{m\ge0}(-1)^mq^{3m(m+1)/2}\,\frac{1-q^{2m+1}}{1+q^{2m+1}}
+=\sum_{m\ge0}(-1)^mq^{3m(m+1)/2}\Bigl(1+2\sum_{j\ge1}(-1)^jq^{(2m+1)j}\Bigr).
+\]
+Let $d=2m+1$ and $e=3d+8j$. The exponent $n=\frac{3(d^2-1)}8+dj$ satisfies $8n+3=de$. Conversely, if $de=8n+3$ then $e\equiv3d\pmod 8$, so the terms correspond to the divisors $d$ of $8n+3$ with $e\ge3d$, that is, $3d^2\le 8n+3$. The sign is $(-1)^{m+j}$. As $n\equiv \frac{3m(m+1)}2+j\pmod2$, it equals $(-1)^n(-1)^{m+m(m+1)/2}=(-1)^n(-1)^{m(m-1)/2}$, because $m+\frac{m(m+1)}2-\frac{m(m-1)}2=2m$. Finally $(-1)^{m(m-1)/2}=\chi_{-8}(2m+1)$.
+
+\emph{The function $\omega$.} Replace $q$ by $q^2$ in \eqref{eq:g3} and take $x=q$. Pairing as before gives
+\[
+(q^2;q^2)_\infty\omega(q)=\sum_{m\ge0}(-1)^mq^{3m(m+1)}\frac{1+q^{2m+1}}{1-q^{2m+1}}.
+\]
+With $d=2m+1$ and $e=3d+4j$ the exponent $n$ satisfies $4n+3=de$, and $(-1)^m=\chi_{-4}(d)$.
+
+\emph{The function $\psi$.} Combining the terms of index $2n+1$ and $2n+2$,
+\[
+\psi(q)=\sum_{n\ge0}\frac{q^{(2n+1)^2}\bigl(1-q^{4n+3}+q^{4n+3}\bigr)}{(q;q^2)_{2n+2}}=q\sum_{n\ge0}\frac{q^{4n(n+1)}}{(q;q^4)_{n+1}(q^3;q^4)_{n+1}} .
+\]
+By \eqref{eq:g3} with $q\to q^4$ and $x=q$,
+\[
+(q^4;q^4)_\infty\psi(q)=\sum_{n\in\Z}\frac{(-1)^nq^{6n(n+1)+1}}{1-q^{4n+1}}.
+\]
+For $n\ge0$ put $d=4n+1$ and $e=3d+6+8j$ with $j\ge0$. For $n<0$ put $d=-4n-1$ and use $\frac1{1-q^{-d}}=-\frac{q^d}{1-q^d}$; then $e=3d-6+8(j+1)=3d+2+8j$ with $j\ge0$. In both cases the exponent $N$ satisfies $8N+1=de$, and $e>3d$. Conversely $de\equiv1\pmod8$ forces $e\equiv d\pmod8$. If $d\equiv1\pmod4$ then $3d+6\equiv d\pmod 8$, and if $d\equiv3\pmod4$ then $3d+2\equiv d\pmod8$; in each case $e>3d$ implies that $e$ is at least the smallest value listed, because $e-3d$ is a positive integer in the residue class of $6$, respectively $2$. The sign is $(-1)^{(d-1)/4}$ for $d\equiv1\pmod4$ and $-(-1)^{(d+1)/4}$ for $d\equiv3\pmod4$, which is $\chi_{-8}(d)$ in both cases. For $N=0$ the condition $3d^2<1$ is empty.
+\end{proof}
+
+\begin{proposition}\label{prop:others}
+\textup{(a)} With $D=4n+3$, the coefficient of $q^n$ in $(q^2;q^2)_\infty\rho(q)$ is
+\[
+3\,S_{\chi_{-4}}(D;D/3)-S_{\chi_{-4}}(D)+\sum_{3d^2=D}\chi_{-4}(d),\qquad S_\chi(D;D/3)=\sum_{\substack{d\mid D/3\\3d^2<D}}\chi(d),
+\]
+where the first sum is empty if $3\nmid D$.
+
+\textup{(b)} Let $n\ge1$ and $2n=2^au$ with $u$ odd. The coefficient of $q^n$ in $(q;q)_\infty f(q)$ is
+\[
+\pm4\Bigl(\sum_{\substack{d\mid u\\ 3d^2<2^au}}\chi_{-4}(d)-\sum_{\substack{d\mid u\\ d^2>3\cdot2^au}}\chi_{-4}(d)\Bigr),
+\]
+with the sign $+$ if $a=1$ and $-$ if $a\ge2$.
+
+\textup{(c)} With the same notation, the coefficient of $q^n$ in $(q;q)_\infty\phi(q)$ is
+\[
+2\Bigl(c\sum_{\substack{d\mid u\\ d^2<u/(3\cdot2^a)}}\chi_{-8}(d)+c'\sum_{\substack{d\mid u\\ 3d^2<2^au}}\chi_{-8}(d)\Bigr),
+\]
+where $c,c'\in\{\pm1\}$ depend only on $a$ and $u\bmod8$.
+\end{proposition}
+
+\begin{proof}
+(a) Take $q\to q^2$ and $x=\zeta q$ in \eqref{eq:g3}, with $\zeta=e^{2\pi i/3}$. Pairing $n$ with $-n-1$ gives the factor $(1-z^2)/(1+z+z^2)$ with $z=q^{2m+1}$. This equals $1+\sum_{j\ge1}w_jz^j$, where $w_j=2$ if $3\mid j$ and $w_j=-1$ otherwise. With $d=2m+1$ and $e=3d+4j$ we have $3\mid j$ if and only if $3\mid e$, so $w_j=3\cdot\one_{3\mid e}-1$.
+
+(b) Watson's formula \cite{Watson} gives
+\[
+(q;q)_\infty f(q)=1+4\sum_{n\ge1}\frac{(-1)^nq^{n(3n+1)/2}}{1+q^n}.
+\]
+Writing $m=3n+1+2j$, the exponent is $nm/2$ and the sign is $(-1)^{n+j}$. Since $m$ and $n$ have opposite parity, either $n=2^ad$, $m=e$, or $n=d$, $m=2^ae$, where $de=u$. In the first case the sign is $(-1)^{(e-1)/2-3\cdot2^{a-1}d}$, which is $\chi_{-4}(e)$ for $a\ge2$ and $-\chi_{-4}(e)$ for $a=1$, and the condition is $e>3\cdot2^ad$, that is, $e^2>3\cdot2^au$. In the second case it is $-\chi_{-4}(d)$ for $a\ge2$ and $\chi_{-4}(d)$ for $a=1$, with the condition $2^ae>3d$, that is, $3d^2<2^au$.
+
+(c) Similarly
+\[
+(q;q)_\infty\phi(q)=1+2\sum_{n\ge1}\frac{(-1)^n(1+q^n)q^{n(3n+1)/2}}{1+q^{2n}},
+\]
+and the sign becomes $(-1)^ns(j)$, where $s$ has period $4$ with values $1,1,-1,-1$ at $0,1,2,3$. If $n=2^ad$ and $m=e$, then $j=\frac{e-1}2-3\cdot2^{a-1}d$. A check of residues modulo $8$ gives $(-1)^ns(j)=\chi_{-8}(e)$ for $a\ge3$, $-\chi_{-8}(e)$ for $a=2$, and $\chi_{-4}(d)\leg8e=\leg8u\chi_{-8}(d)$ for $a=1$. If $n=d$ and $m=2^ae$, then $j=2^{a-1}e-\frac{3d+1}2$ and the sign is $\chi_{-8}(d)$ for $a\ge3$, $-\chi_{-8}(d)$ for $a=2$, and $\chi_{-4}(e)\leg8d=\chi_{-4}(u)\chi_{-8}(d)$ for $a=1$. Since $\chi_{-8}(e)=\chi_{-8}(u)\chi_{-8}(d)$, the claim follows.
+\end{proof}
+
+\section{Upper bounds}
+
+\subsection{Ford's theorem and logarithmic sums}
+Let $H(x,y,z)$ be the number of $n\le x$ with a divisor in $(y,z]$. By Ford \cite[Theorem 1]{Ford}, if $100\le y\le\sqrt x$, $2y\le z\le y^2$, $z=y^{1+u}$ and $x$ is large, then
+\begin{equation}\label{eq:Ford}
+H(x,y,z)\asymp x\,u^\delta\bigl(\log\tfrac2u\bigr)^{-3/2}.
+\end{equation}
+Let $P^+(a)$ and $P^-(a)$ be the largest and smallest prime factors of $a$, with $P^+(1)=1$ and $P^-(1)=\infty$. For $\sigma\ge\log2$ put
+\[
+L(a)=L(a;\sigma)=\operatorname{meas}\bigcup_{d\mid a}\,[\log d,\log d+\sigma).
+\]
+Clearly $L(a)\le\log a+\sigma$, $L(a)\le L(ab)$ and $L(ab)\le\tau(b)L(a)$. For $Q\ge2$ define
+\[
+\Phi(Q)=\Bigl(\frac\sigma{\log Q}\Bigr)^\delta\Bigl(\log\frac{2\log Q}\sigma\Bigr)^{-3/2}\ \text{ if }\log Q\ge2\sigma,\qquad \Phi(Q)=\frac\sigma{\log Q}\ \text{ if }\log Q<2\sigma .
+\]
+Implied constants below do not depend on $\sigma$, $w$ or $Q$. Note that $\Phi(Q^2)\ll\Phi(Q)$ and, for $g\ge0$ with $Q^{2^{-g}}\ge2$,
+\begin{equation}\label{eq:Phi}
+\Phi(Q^{2^{-g}})\ll4^g\,\Phi(Q).
+\end{equation}
+
+\begin{lemma}\label{lem:T}
+Let $2\le w\le Q$. Then
+\[
+T_w(Q):=\sum_{\substack{a\le Q\\P^-(a)>w}}\frac{L(a)}a\ll\frac{(\log Q)^2}{\log w}\,\Phi(Q).
+\]
+\end{lemma}
+
+\begin{proof}
+If $\log Q<2\sigma$, then $L(a)\le3\sigma$, and $\sum1/a\ll\log Q/\log w$ over $a\le Q$ with $P^-(a)>w$, which gives the claim. Let $\log Q\ge2\sigma$. We first show that
+\begin{equation}\label{eq:T1}
+\sum_{a\le Q}\frac{L(a)}a\ll(\log Q)^2\Phi(Q).
+\end{equation}
+We may assume that $Q$ is large. Let $x=Q^{10}$ and $y=\sqrt x$, so $\sigma\le\frac1{20}\log x$. Consider $n=ap_1p_2\le x$, where $a\le Q$, where $p_1$ is a prime with $\log(y/p_1)\in\bigcup_{d\mid a}[\log d,\log d+\sigma)$, and where $p_2\ne p_1$ is a prime in $(\frac{x}{2ap_1},\frac x{ap_1}]$. Then $n$ has a divisor $dp_1\in(ye^{-\sigma},y]$. Also $p_1\ge ye^{-\sigma}/a\ge x^{1/3}$ and $p_2\ge\frac12x/(ay)\ge x^{1/3}$, so each $n$ arises at most twice. The union is a disjoint union of intervals of length at least $\log2$, so the prime number theorem gives $\sum1/p_1\gg L(a)/\log x$. The number of $p_2$ is $\gg x/(ap_1\log x)$. Hence $H(x,ye^{-\sigma},y)\gg x(\log x)^{-2}\sum_{a\le Q}L(a)/a$, and \eqref{eq:T1} follows from \eqref{eq:Ford}.
+
+Now let $a\le Q$ with $P^-(a)>w$, and let $s\le Q$ with $P^+(s)\le w$. Then $L(as)\ge L(a)$, the product $as$ determines $a$ and $s$, and $\sum_s1/s\gg\log w$. Therefore $(\log w)\,T_w(Q)\ll\sum_{n\le Q^2}L(n)/n\ll(\log Q)^2\Phi(Q)$.
+\end{proof}
+
+\begin{lemma}\label{lem:G}
+Let $2\le w\le Q$, and put
+\[
+G_w(Q)=\sum_{\substack{a\le Q\\P^-(a)>w}}\frac{L(a)}{a\log^2(P^+(a)+Q/a)} .
+\]
+\begin{enumerate}
+\item[(i)] For $g\ge1$ and $Q'=Q^{2^{-g}}\ge w$, and any $A\ge 1$ with $2^g\geq A$,
+\[
+\sum_{\substack{a>Q^{1/A},\ P^-(a)>w\\ P^+(a)\le Q'}}\frac{L(a)}a\ll e^{-2^g/(4A)}(\log Q')^2\,G_w(Q').
+\]
+\item[(ii)] $G_w(Q)\ll\Phi(Q)/\log w$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Such $a$ satisfy $a>Q'$. List the prime factors of $a$ in increasing order, with multiplicity, and let $a_1$ be the longest initial product with $a_1\le Q'$. Write $a=a_1a_2$ and $r=P^-(a_2)$. Then $r\ge P^+(a_1)$ and $a_1r>Q'$, so $r\ge\frac12(P^+(a_1)+Q'/a_1)$. Let $\varepsilon=1/(4\log Q')$. Since $a>Q^{1/A}$, we have $1\le e^{-2^g/(4A)}a^\varepsilon$, and $a_1^\varepsilon\le e^{1/4}$. As $L(a)\le\tau(a_2)L(a_1)$, and $p^\varepsilon\le e^{1/4}$ for $p\le Q'$, the sum over $a_2$ is at most
+\[
+\sum_{p\mid a_2\Rightarrow r_0\le p\le Q'}\frac{\tau(a_2)}{a_2^{1-\varepsilon}}=\prod_{r_0\le p\le Q'}\bigl(1-p^{\varepsilon-1}\bigr)^{-2}\ll\Bigl(\frac{\log Q'}{\log(P^+(a_1)+Q'/a_1)}\Bigr)^2,
+\]
+where $r_0=\frac12(P^+(a_1)+Q'/a_1)$. Here we used $p^{\varepsilon-1}\le\frac12e^{1/4}<1$ and $\sum_{p\le Q'}(p^\varepsilon-1)/p\ll1$. Summing over $a_1$ gives (i).
+
+(ii) The terms with $a\le\sqrt Q$ contribute $\ll T_w(Q)/(\log Q)^2$. Split the terms with $a>\sqrt Q$ according to $Q^{2^{-g-1}}<P^+(a)\le Q^{2^{-g}}=Q'$, $g\ge0$. Since $a>1$ we have $Q'>w$. Let $g_0\ge1$ be a constant. The terms with $g<g_0$ contribute $\ll_{g_0}T_w(Q)/(\log Q)^2$. By (i) with $A=2$, the terms with a given $g\ge g_0$ contribute at most
+\[
+\frac4{(\log Q')^2}\sum_{\substack{a>\sqrt Q,\ P^-(a)>w\\P^+(a)\le Q'}}\frac{L(a)}a\le K e^{-2^g/8}\,G_w(Q^{2^{-g}}),
+\]
+with $K$ absolute. By Lemma \ref{lem:T},
+\[
+G_w(Q)\le C(g_0)\frac{\Phi(Q)}{\log w}+K\sum_{\substack{g\ge g_0\\Q^{2^{-g}}\ge w}}e^{-2^g/8}\,G_w(Q^{2^{-g}}).
+\]
+Let $C'$ be the constant implied in \eqref{eq:Phi}, and choose $g_0$ so that $KC'\sum_{g\ge g_0}4^ge^{-2^g/8}\le\frac12$. The bound $G_w(Q)\le2C(g_0)\Phi(Q)/\log w$ now follows by induction on $\lfloor\log_2\log Q\rfloor$; for the smallest $Q\ge w$ the last sum is empty.
+\end{proof}
+
+\begin{proposition}\label{prop:rough}
+Let $X$ be large, $X^{1/3}\le y\le X^{2/3}$, $\log2\le\sigma\le(\log X)^{1/2}$ and $2\le w\le e^\sigma$. The number of integers $m\in(X/2,X]$ with $P^-(m)>w$ that have a divisor in $(ye^{-\sigma},y]$ is
+\[
+\ll\frac X{\log w}\Bigl(\frac\sigma{\log X}\Bigr)^\delta(\log\log X)^{-3/2}+X\exp\bigl(-c\sqrt{\log X}\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Write $m=m_1m_2$ with $m_1\in(ye^{-\sigma},y]$. Then $m_2\in(y'e^{-\sigma'},y']$ with $y'=Xe^\sigma/y$ and $\sigma'=\sigma+\log2$. By symmetry, after replacing $(y,\sigma)$ by $(y',\sigma')$ if necessary (the slight change in the range of $y$ is harmless), we may assume that $p:=P^+(m_1)\le P^+(m_2)$. If $P^+(m_2)=p$, then $P^+(m)^2\mid m$, which holds for $O(X\exp(-c\sqrt{\log X}))$ integers $m\le X$. Otherwise write $m=apb$ with $P^+(a)\le p<P^-(b)$ and $b>1$. Then $m_1=pd$ with $d\mid a$, so
+\begin{equation}\label{eq:p}
+\log(y/p)\in\bigcup_{d\mid a}[\log d,\log d+\sigma),\qquad p\ge\max\Bigl(P^+(a),\frac{y}{e^{\sigma}a}\Bigr).
+\end{equation}
+Given $a$ and $p$, the number of $b\le X/(ap)$ with $b>1$ and $P^-(b)>p$ is $\ll X/(ap\log p)$. The set in \eqref{eq:p} is a disjoint union of intervals of length at least $\log2$, possibly cut off at the lower bound for $p$. Covering it by dyadic blocks and using Chebyshev's estimate, we get
+\[
+\sum_{p\text{ in \eqref{eq:p}}}\frac1{p\log p}\ll\frac{L(a)}{\log^2(P^+(a)+ye^{-\sigma}/a)} ,
+\]
+where the argument of the logarithm is replaced by $2$ if it is smaller. So the number of $m$ is at most a constant times
+\[
+X\sum_{\substack{a\le X\\P^-(a)>w}}\frac{L(a)}{a\log^2(2+P^+(a)+ye^{-\sigma}/a)} .
+\]
+For $a\le X^{1/6}$ the logarithm is $\gg\log X$, and for $P^+(a)>X^{1/8}$ as well; these terms contribute $\ll XT_w(X)/(\log X)^2$. The remaining $a$ satisfy $a>X^{1/6}$ and $X^{2^{-g-1}}<P^+(a)\le X^{2^{-g}}$ for some $g\ge3$. By Lemma \ref{lem:G}(i) with $A=6$ and Lemma \ref{lem:G}(ii), they contribute
+\[
+\ll X\sum_{g\ge3}e^{-2^g/24}\,G_w(X^{2^{-g}})\ll\frac X{\log w}\sum_{g\ge3}e^{-2^g/24}4^g\,\Phi(X)\ll\frac{X\,\Phi(X)}{\log w}.
+\]
+The terms with $a\le X^{1/6}$ or $P^+(a)>X^{1/8}$ satisfy the same bound by Lemma \ref{lem:T}. Finally $\Phi(X)\ll(\sigma/\log X)^\delta(\log\log X)^{-3/2}$, because $\sigma\le(\log X)^{1/2}$.
+\end{proof}
+
+\subsection{Truncated character sums}
+
+\begin{proposition}\label{prop:gen}
+Let $\chi$ be a nonprincipal real character modulo $q$. Uniformly for $(\log x)^{-2}\le\kappa\le(\log x)^2$, the number of $D\le x$ for which $\sum_{d\mid D,\,d^2<\kappa D}\chi(d)\ne0$ is
+\[
+\ll_q\frac x{(\log x)^\delta(\log\log x)^{3/2}} .
+\]
+\end{proposition}
+
+\begin{proof}
+We discard $D\le x/\log x$ and split the rest dyadically. So it suffices to count $D\in(x/2,x]$, uniformly for $(\log x)^{-3}\le\kappa\le(\log x)^3$. Let $\ell$ be the least prime with $\chi(\ell)=-1$ that divides $D$ exactly once. Put $w_0=\exp((\log x)^{1/4})$. The indicator function of those $D$ that are exactly divisible by no prime $p\le w_0$ with $\chi(p)=-1$ is multiplicative, takes values in $\{0,1\}$, and vanishes at these primes. By the standard upper bound for mean values of such functions \cite[Theorem 01]{HT}, there are $O_q(x(\log w_0)^{-1/2})=O_q(x(\log x)^{-1/8})$ such $D\le x$. This is acceptable because $\delta<\frac18$. Let $\ell\le w_0$ and write $D=\ell sm$ with $P^+(s)<\ell<P^-(m)$. The number of $D\leq x$ with $s>\exp((\log x)^{1/3})$ is $O(x\exp(-c(\log x)^{1/12}))$, so we may assume the opposite inequality.
+
+Let $y_D=\sqrt{\kappa D}$. Grouping $d$ and $\ell d$ for $d\mid sm$,
+\[
+\sum_{\substack{d\mid D\\d<y_D}}\chi(d)=\sum_{\substack{d\mid sm\\y_D/\ell\le d<y_D}}\chi(d).
+\]
+If this is nonzero then $sm$ has a divisor in $[y_D/\ell,y_D)$, and hence $m$ has a divisor in $[y_D/(\ell s),y_D)$. This is contained in $(ye^{-\sigma},y]$ with $y=\sqrt{\kappa x}$ and $\sigma=\log(2\ell s)$. Apply Proposition \ref{prop:rough} with $X=x/(\ell s)$ and $w=\ell$. The number of $m$ is
+\[
+\ll\frac{x}{\ell s\log\ell}\Bigl(\frac{\log(2\ell s)}{\log x}\Bigr)^\delta(\log\log x)^{-3/2}+\frac x{\ell s}\exp\bigl(-c\sqrt{\log x}\bigr).
+\]
+The second term sums to a negligible amount. By the choice of $\ell$, each prime $p\mid s$ with $\chi(p)=-1$ satisfies $p^2\mid s$. Therefore $\sum_s1/s\ll_q(\log\ell)^{1/2}$ and $\sum_s(\log s)/s\ll_q(\log\ell)^{3/2}$, so that
+\[
+\sum_s\frac{(\log2\ell s)^\delta}s\ll(\log\ell)^\delta\sum_s\frac1s\Bigl(1+\frac{\log s}{\log\ell}\Bigr)\ll_q(\log\ell)^{\frac12+\delta}.
+\]
+The total is $\ll_q x(\log x)^{-\delta}(\log\log x)^{-3/2}\sum_\ell\ell^{-1}(\log\ell)^{-\frac12+\delta}$, and the sum over primes converges because $\delta<\frac12$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds in Theorems \ref{thm:sharp} and \ref{thm:char}]
+Theorem \ref{thm:char} is immediate. The integers $D=3d^2$ are negligible, so for $\nu$, $\psi$ and $\omega$ we apply Proposition \ref{prop:gen} with $\kappa=\frac13$. For $\rho$ we apply it to $D$ with $\kappa=\frac13$ and to $D/3$ with $\kappa=1$. For $f$ and $\phi$ the $n\le x$ with $2^a>\log x$ number $O(x/\log x)$. For the other $a$ we apply the proposition to $u\le x/2^{a-1}$ with $\kappa=2^a/3$ and $\kappa=(3\cdot2^a)^{-1}$; note that $\sum_{d\mid u,\,d^2>3\cdot2^au}\chi(d)=\chi(u)\sum_{d\mid u,\,3\cdot2^ad^2<u}\chi(d)$. Then we sum over $a$.
+\end{proof}
+
+\section{The lower bound}
+
+\begin{theorem}\label{thm:lower}
+Let $\chi$ be a real character modulo $q$, let $q\mid Q$ and $(b,Q)=1$. Let $\kappa_1,\dots,\kappa_N\in(0,1)$ be distinct and let $c_1,\dots,c_N$ be nonzero real numbers. The number of $D\le x$ with $D\equiv b\pmod Q$ and
+\[
+\Sigma(D):=\sum_{i=1}^Nc_i\sum_{\substack{d\mid D\\d^2<\kappa_iD}}\chi(d)\neq0
+\]
+is $\gg x(\log x)^{-\delta}(\log\log x)^{-3/2}$ for large $x$, where the implied constant depends on $Q$, $N$ and the $\kappa_i$.
+\end{theorem}
+
+This gives the lower bound in Theorem \ref{thm:char}, and those in Theorem \ref{thm:sharp}, as follows. For $\nu$, $\psi$ and $\omega$ take $N=1$ and $\kappa_1=\frac13$; the integers $D=3d^2$ are negligible. For $\rho$ do the same with $D\equiv7\pmod{12}$, when the coefficient is $-S_{\chi_{-4}}(D)$. For $f$ and $\phi$ take $n=u$ odd, so that $a=1$ in Proposition \ref{prop:others}. Up to a nonzero factor, the coefficient is $\Sigma(u)$ with $\kappa_1=\frac23$, $\kappa_2=\frac16$ and $c_1,c_2\in\{\pm1\}$ depending only on $u\bmod8$.
+
+Let $h_i=\frac12\log(1/\kappa_i)>0$. Let $\mathcal C$ be the finite set of numbers $h_1-h_i$ and $h_1+h_i$ for $1\le i\le N$. It contains $0$, coming only from $h_1-h_1$. Fix $\eta\in(0,\frac1{10}]$ smaller than $\frac1{10}h_i$ for all $i$ and than $|c|$ for all nonzero $c\in\mathcal C$. For squarefree $a$, call a divisor $d\mid a$ \emph{isolated} if no divisor $d'\ne d$ of $a$ satisfies $|\log(d'/d)-c|\le\eta$ for some $c\in\mathcal C$. Let $I(a)$ be the number of isolated divisors of $a$.
+
+\begin{lemma}\label{lem:jump}
+The number of $D$ in Theorem \ref{thm:lower} is
+\[
+\gg\frac{x}{(\log x)^2}\sum_{\substack{a\le x^{1/10}\\(a,Q)=1,\ \mu^2(a)=1}}\frac{I(a)}a .
+\]
+\end{lemma}
+
+\begin{proof}
+Consider $D=ap_1p_2\le x$ with $p_1\ne p_2$ primes exceeding $x^{1/3}$ and $D>x/2$. Let $t=\log(\sqrt D/p_1)$, so that $\log(\sqrt D/p_2)=\log a-t$. Every $d\mid a$ satisfies $d^2<\kappa_iD$, and no $dp_1p_2$ does. Moreover $dp_1$ satisfies $(dp_1)^2<\kappa_iD$ exactly when $\log d<t-h_i$, and $(a/d)p_2$ does exactly when $\log d>t+h_i$. Since $\chi((a/d)p_2)=\chi(D)\chi(dp_1)$ and $\chi(D)=\chi(b)$, we have $\Sigma(D)=g(t)$, where
+\[
+g(t)=\sum_{i=1}^Nc_i\biggl\{\sum_{d\mid a}\chi(d)+\chi(p_1)\Bigl(\sum_{\substack{d\mid a\\\log d<t-h_i}}\chi(d)+\chi(b)\sum_{\substack{d\mid a\\\log d>t+h_i}}\chi(d)\Bigr)\biggr\}.
+\]
+Fix $a$ and the residue class $p_1\equiv1\pmod Q$. Then $g$ is a step function of $t$ whose possible jumps are at the points $\log d\pm h_i$ with $d\mid a$. Let $d$ be isolated and $t_d=\log d+h_1$. Another jump point $\log d'\pm h_i$ lies within $\eta$ of $t_d$ only if $|\log(d'/d)-c|\le\eta$ with $c=h_1\mp h_i\in\mathcal C$. For $d'\ne d$ this is excluded because $d$ is isolated, and for $d'=d$ it is excluded by the choice of $\eta$, as then $c\ne0$. So $g$ jumps at $t_d$ by $c_1\chi(d)\neq0$ and is constant on each side of $t_d$ within distance $\eta$. Hence \emph{it is nonzero on at least one side}. So there is an open interval $J_d$ of length $\eta/2$, with one endpoint at $t_d$, on which $g\ne0$. The intervals $J_d$ for different isolated $d$ are disjoint, and they lie in $[0,\log a+h_1+1]$.
+
+Let $t_0$ be the midpoint of $J_d$, $P_1=\sqrt{3x/4}\,e^{-t_0}$ and $P_2=3x/(4aP_1)$. Since $0\le t_0\le\log a+h_1+1$ and $a\le x^{1/10}$, both are $\gg x^{2/5}$, hence exceed $x^{1/3}$ for large $x$. Take primes $p_i\in(P_i,(1+\eta/20)P_i]$ with $p_1\equiv1$ and $p_2\equiv b\bar a\pmod Q$. Then $x/2<D\le x$, $D\equiv b\pmod Q$, and $t=\frac12\log(ap_2/p_1)$ differs from $t_0$ by less than $\eta/4$, so $t\in J_d$. By the prime number theorem in arithmetic progressions there are $\gg P_1P_2/(\log x)^2\gg x/(a(\log x)^2)$ such pairs; those with $p_1=p_2$ are negligible. For fixed $a$, pairs from different $d$ are distinct. Each $D$ arises at most twice, since $p_1,p_2$ are its only prime factors exceeding $x^{1/3}$.
+\end{proof}
+
+\subsection{A combinatorial lemma}
+For $\mathbf b=(b_1,\dots,b_k)\in\Z_{\ge0}^k$ with $b_1+\dots+b_k=k$ put $S_j=b_1+\dots+b_j-j$, so $S_0=S_k=0$.
+
+\begin{lemma}\label{lem:comb}
+There are absolute constants $C_0,L,c>0$ such that, for large $k$, the set $\mathcal B_k$ of those $\mathbf b$ with
+\[
+\sum_{j=1}^k2^{S_j}\le C_0,\qquad \sum_{i=0}^{k}2^{-i}|S_{k-i}|\le L
+\]
+satisfies $\displaystyle\sum_{\mathbf b\in\mathcal B_k}\frac1{b_1!\cdots b_k!}\ge c\,\frac{k^{k-1}}{k!}$.
+\end{lemma}
+
+\begin{proof}
+Give $\mathbf b$ the probability $\frac{k!}{k^k}\prod\frac1{b_j!}$. This is the law of independent Poisson variables of mean $1$ conditioned on having sum $k$, so $(S_j)$ is a mean zero, finite variance random walk conditioned on $S_k=0$, an event of probability $\asymp k^{-1/2}$. We must show $\P(\mathcal B_k)\gg1/k$. Let $M=\max_jS_j\ge0$.
+
+\emph{Step 0: the unconditioned walk.} Let $W$ be the walk with independent increments $b_j-1$, $b_j$ Poisson of mean $1$, or the negative of this walk. We claim that
+\begin{equation}\label{eq:walk}
+\P\bigl(\max_{j\le n}W_j\le m\bigr)\ll\frac{m+1}{\sqrt n}\quad(m\ge0,\ n\ge1),\qquad \sup_s\P(W_n=s)\ll\frac1{\sqrt n}.
+\end{equation}
+The second bound holds because a Poisson variable of mean $n$ takes each value with probability at most $e^{-n}n^n/n!$. For the first, let $T$ be the first time that $W_T>m$. If $T$ occurs, then $0<W_T\le m+Y$, where the overshoot $Y$ has mean at most an absolute constant $C$ given $T$, since $\P(b_1\ge u+i\mid b_1\ge u)\ll1/i!$. From $\E W_{T\wedge n}=0$ we get $\E[-W_n;T>n]=\E[W_T;T\le n]\le m+C$, and therefore $\E[|W_n|;T>n]\le3m+C$. Both $\{T>n\}$ and $\{W_n\le-\sqrt n\}$ are decreasing events in the independent increments of $W$, so by Harris' inequality they are positively correlated. Hence
+\[
+3m+C\ge\sqrt n\,\P(T>n,\ W_n\le-\sqrt n)\ge\sqrt n\,\P(T>n)\,\P(W_n\le-\sqrt n),
+\]
+and the last factor is bounded below for large $n$ by the central limit theorem.
+
+\emph{Step 1: $\P(M\le m)\ll(m+1)^2/k$.} Apply the first bound in \eqref{eq:walk} to the first $\lfloor k/3\rfloor$ steps and to the last $\lfloor k/3\rfloor$ steps read backwards, apply the second bound to the middle part, and divide by $\P(S_k=0)$.
+
+\emph{Step 2: the first condition.} The law is invariant under cyclic rotation of $\mathbf b$. Rotating so that the path starts at time $j$ replaces $M$ by $M-S_j$. Hence, with $Z=\sum_{j=1}^k2^{S_j}$,
+\[
+\E\bigl[2^{-M}Z\bigr]=\sum_{j=1}^k\E\bigl[2^{-(M-S_j)}\bigr]=k\,\E[2^{-M}]\le k\sum_{m\ge0}2^{-m}\P(M\le m)\le C_1 .
+\]
+So $2^{-M}Z\le2C_1=:C_0$ with probability at least $\frac12$. This event is invariant under rotation, and when it holds, the rotation that starts at a time where $S$ is maximal satisfies $\sum_j2^{S_j}\le C_0$. Averaging over the $k$ rotations, the first condition holds with probability at least $1/(2k)$.
+
+\emph{Step 3: the second condition.} The first condition implies $M\le m_0:=\log_2C_0$. Let $i\le k/6$. Reading the path backwards from its end, conditioning on its value at time $k-i$, and arguing as in Step 1,
+\[
+\E\bigl[\one_{M\le m_0}|S_{k-i}|\bigr]\ll\frac1k\,\E\bigl[|\widetilde S_i|(|\widetilde S_i|+1)\bigr]\ll\frac{i+1}k,
+\]
+where $\widetilde S$ is the unconditioned walk. For $i>k/6$ we use $|S_{k-i}|\le k$ and the factor $2^{-i}$. Therefore $\E[\one_{M\le m_0}\sum_i2^{-i}|S_{k-i}|]\le C_2/k$. By Markov's inequality the second condition fails on $\{M\le m_0\}$ with probability at most $C_2/(Lk)\le1/(4k)$ if $L=4C_2$.
+\end{proof}
+
+\subsection{Conclusion of the proof}
+Partition the primes into consecutive intervals $D_1,D_2,\dots$, with $D_j=(\lambda_{j-1},\lambda_j]$, where $\lambda_0=1$ and $\lambda_j$ is the largest prime with $\sum_{p\in D_j}1/p\le\log2$. By Mertens' theorem $\log\lambda_j\asymp2^j$, and $s_j:=\sum_{p\in D_j}1/p=\log2+O(1/\lambda_{j-1})$. Let $R$ be a large constant depending on $Q$ and the $\kappa_i$. For $\mathbf b\in\mathcal B_k$ let $\mathcal A(\mathbf b)$ be the set of squarefree $a$ with exactly $b_j$ prime factors in $D_{R+j}$ for $1\le j\le k$ and no others. If $R$ is large then $(a,Q)=1$.
+
+\emph{Size of $a$.} By partial summation and the second condition in Lemma \ref{lem:comb},
+\[
+\log a\ll2^R\sum_{j\le k}b_j2^j=2^R\Bigl(\sum_{j\le k}2^j-\sum_{j<k}2^jS_j\Bigr)\ll2^{R+k}(1+L).
+\]
+Choose $k=\lfloor\frac{\log\log x}{\log2}\rfloor-R'$, with $R'$ a sufficiently large constant depending on $R$. Then $a\le x^{1/10}$.
+
+\emph{Sum of $\tau(a)/a$.} The first condition gives $b_j=S_j-S_{j-1}+1\le j+O(1)$. Since $\lambda_j$ grows doubly exponentially, for large $R$
+\[
+\sum_{a\in\mathcal A(\mathbf b)}\frac1a\ge\prod_{j\le k}\frac1{b_j!}\Bigl(s_{R+j}^{b_j}-\tbinom{b_j}2s_{R+j}^{b_j-2}\sum_{p\in D_{R+j}}\frac1{p^2}\Bigr)\ge\frac{(\log2)^k}{2\,b_1!\cdots b_k!},
+\]
+where the correction term is absent if $b_j\le1$. Every $a\in\mathcal A(\mathbf b)$ has $\tau(a)=2^k$.
+
+\emph{Non-isolated divisors.} We have $I(a)\ge\tau(a)-E(a)$, where $E(a)$ counts the pairs $(d,d')$ of distinct divisors of $a$ with $|\log(d'/d)-c|\le\eta$ for some $c\in\mathcal C$. Write $a=p_1\cdots p_k$ with the first $b_1$ primes in $D_{R+1}$, the next $b_2$ in $D_{R+2}$, and so on; each $a$ arises from $b_1!\cdots b_k!$ such orderings. Let $d,d'$ correspond to subsets $Y\neq Y'$ of $\{1,\dots,k\}$, and let $i$ be the largest element of their symmetric difference. There are $2^{k+i-1}$ pairs $(Y,Y')$ with a given $i$. If $p_i\in D_{R+j}$ and the other primes are fixed, then $p_i$ lies in one of at most $2N$ intervals $[U,e^{2\eta}U]$, one for each $c\in\mathcal C$. By the Brun--Titchmarsh inequality, the sum of $1/p_i$ over this range is $\ll2^{-R-j}$ when $R$ is large. The other primes contribute at most $\prod s^{b}\ll(\log2)^{k}$. Summing over the $i$ in block $j$, all of which satisfy $i\le b_1+\dots+b_j=j+S_j$,
+\[
+\sum_{a\in\mathcal A(\mathbf b)}\frac{E(a)}a\ll\frac{(2\log2)^k}{b_1!\cdots b_k!}\sum_{j\le k}2^{-R-j}\,2^{\,j+S_j}\le\frac{C_0}{2^R}\cdot\frac{(2\log2)^k}{b_1!\cdots b_k!}.
+\]
+For $R$ large this is at most half of $\sum_{a\in\mathcal A(\mathbf b)}\tau(a)/a$.
+
+\emph{End of the proof.} The sets $\mathcal A(\mathbf b)$ are disjoint for different $\mathbf b$. By Lemma \ref{lem:comb} and Stirling's formula,
+\[
+\sum_{a}\frac{I(a)}a\gg(2\log2)^k\sum_{\mathbf b\in\mathcal B_k}\frac1{b_1!\cdots b_k!}\gg(2\log2)^k\frac{k^{k-1}}{k!}\asymp\frac{(2e\log2)^k}{k^{3/2}}\asymp\frac{(\log x)^{2-\delta}}{(\log\log x)^{3/2}},
+\]
+because $\log(2e\log2)/\log2=1+\frac{1+\log\log2}{\log2}=2-\delta$. Theorem \ref{thm:lower} now follows from Lemma \ref{lem:jump}.\qed
+
+\section{Values of the coefficients}
+
+\begin{proof}[Proof of Corollary \ref{cor:KKSW}]
+The first statement follows from Theorem \ref{thm:sharp}. For the second, let $\chi=\chi_{-8}$, $D=8n+3$ and $V(n)=(-1)^nS^*_\chi(D)$. Note that $n$ is even if and only if $D\equiv3\pmod{16}$.
+
+\emph{Even values.} For $D=5p$ with $p\equiv7\pmod 8$ a large prime, $S_\chi(D)=1-1=0$. For $r\ge1$ let $D=3^{r-1}p$ with $p>3^{r}$ prime. The divisors with $3d^2<D$ are those of $3^{r-1}$, so $S^*_\chi(D)=2r$. By Dirichlet's theorem $D$ can be put in either of the classes $3,11\pmod{16}$, so $2r$ and $-2r$ both occur infinitely often.
+
+\emph{Odd values.} Let $D=3m^2$ with $m=3^ap\ell$, where $a\ge0$, the primes $p,\ell>3$ satisfy $\chi(p)=\chi(\ell)=-1$, $p>3^{a+2}$ and $\ell>3^{a+2}p$. Then $\chi(m)=1$ and
+\[
+\sum_{d\mid D}\chi(d)=(2a+2)(1-1+1)(1-1+1)=2a+2 .
+\]
+Any divisor of $D$ has the form $d=m\cdot3^ip^{i'}\ell^{i''}$ with $|i'|,|i''|\le1$ and $-a\le i\le a+1$. By the size conditions, $m<d<\sqrt3\,m$ would force $i'=i''=0$ and $1<3^i<\sqrt3$, which is impossible. Since $d\mapsto D/d$ preserves $\chi$ and exchanges $d<\sqrt3m$ with $d>\sqrt3m$, we obtain $\sum_{d\mid D,\,d\le m}\chi(d)=a+1$. Therefore $S^*_\chi(D)=2(a+1)-\chi(m)=2a+1$. Finally $\chi(m)=1$ means $m\equiv1$ or $3\pmod8$, and then $D\equiv3$ or $11\pmod{16}$ respectively. The classes of $p$ and $\ell$ in $\{5,7\}\pmod8$ can be chosen to give either case, so both signs occur infinitely often.
+\end{proof}
+
+\section{Remarks}
+
+\begin{remark}
+Theorem \ref{thm:char} fails for the principal character, where the sum is always positive. For a complex character $\chi$ of odd order no value $\chi(\ell)$ equals $-1$, and the pairing used in Proposition \ref{prop:gen} is not available.
+\end{remark}
+
+\begin{remark}
+The half Lerch sum of Xiong \cite{Xiong} is $\sum_{n\ge1}h(n)q^n=\sum_{n\ge1}(-1)^{n+1}q^{n(n+1)/2}/(1-q^n)$, and
+\[
+h(n)=2\,\#\{d\mid n:\ n/2<d^2<n\}+\one_{n=\square}+\one_{n=2\square}.
+\]
+Xiong conjectured, among other things, that the number of $n\le X$ with $h(n)=1$ is of order $\sqrt X$. This is not the case: the number is $o(\sqrt X)$. Indeed, $h(n)=1$ forces $n=m^2$ or $n=2m^2$. By Maier and Tenenbaum \cite{MT}, almost all $m$ have divisors $d_1<d_2<\sqrt2\,d_1$. Dividing by their greatest common divisor, we get coprime divisors $u<v<\sqrt2\,u$ of $m$. Then $mu/v$ is a divisor of $m^2$ in $(m/\sqrt2,m)$, and $mv/u$ is a divisor of $2m^2$ in $(m,\sqrt2\,m)$, so $h(m^2)\ge3$ and $h(2m^2)\ge3$. For the values $h(n)=0$ see Chen \cite{Chen}, and for the fact that $h$ takes every nonnegative integer value infinitely often see Tian and Zhou \cite{TZ}.
+\end{remark}
+
+\begin{thebibliography}{99}
+\bibitem{ADH} G. E. Andrews, F. J. Dyson and D. Hickerson, Partitions and indefinite quadratic forms, Invent. Math. 91 (1988), 391--407.
+\bibitem{Chen} S.-C. Chen, Vanishing of the coefficients of a half Lerch sum, Int. J. Number Theory 15 (2019), 251--263.
+\bibitem{Ford} K. Ford, The distribution of integers with a divisor in a given interval, Ann. of Math. (2) 168 (2008), 367--433.
+\bibitem{Ford2} K. Ford, Integers with a divisor in $(y,2y]$, in: Anatomy of Integers, CRM Proc. Lecture Notes 46, Amer. Math. Soc., 2008, 65--80.
+\bibitem{FordRough} K. Ford, Rough integers with a divisor in a given interval, J. Aust. Math. Soc. 111 (2021), 17--36.
+\bibitem{FordNotes} K. Ford, Anatomy of integers and random permutations, course lecture notes, University of Illinois.
+\bibitem{GKM} A. Granville, D. Koukoulopoulos and J. Maynard, Sieve weights and their smoothings, arXiv:1606.06781.
+\bibitem{HT} R. R. Hall and G. Tenenbaum, Divisors, Cambridge Tracts in Math. 90, Cambridge Univ. Press, 1988.
+\bibitem{HM} D. Hickerson and E. Mortenson, Hecke-type double sums, Appell--Lerch sums, and mock theta functions, I, Proc. Lond. Math. Soc. (3) 109 (2014), 382--422.
+\bibitem{KKSW} J. Kalita, D. Kundu, M. Storzer and X. Wang, On a conjecture of Andrews and almost alternating sign patterns, arXiv:2607.01210.
+\bibitem{MT} H. Maier and G. Tenenbaum, On the set of divisors of an integer, Invent. Math. 76 (1984), 121--128.
+\bibitem{Serre} J.-P. Serre, Quelques applications du th\'eor\`eme de densit\'e de Chebotarev, Inst. Hautes \'Etudes Sci. Publ. Math. 54 (1981), 123--201.
+\bibitem{TZ} M.-J. Tian and N. H. Zhou, Restricted divisor functions and half Appell sums in higher-level, arXiv:2509.06032.
+\bibitem{Watson} G. N. Watson, The final problem: an account of the mock theta functions, J. London Math. Soc. 11 (1936), 55--80.
+\bibitem{Xiong} X. Xiong, Small values of coefficients of a half Lerch sum, Int. J. Number Theory 13 (2017), 2461--2470.
+\end{thebibliography}
+\end{document}
