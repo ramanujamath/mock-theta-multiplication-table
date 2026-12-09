@@ -14,16 +14,16 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\one}{\mathbf 1}
 
-\title[Mock theta functions and divisors near the square root]{Mock theta functions and the Erd\H{o}s multiplication table}
+\title[Truncated divisor sums of real characters]{Truncated divisor sums of real characters and lacunarity of third order mock theta functions}
 \author{Sarvananda}
 \address{Sri Badrika Ashram, Village Shalamu, Post Kargaanu (via Oochghat), District Sirmaur, Himachal Pradesh -- 173223, India}
 \email{sarvananda.badrika@proton.me}
-\subjclass[2020]{11F37, 11N25, 11P81, 33D15}
-\keywords{Mock theta functions, lacunary series, divisors in intervals, multiplication table problem}
+\subjclass[2020]{11N25, 11F37, 11P81, 33D15}
+\keywords{Divisors in intervals, multiplication table problem, real characters, mock theta functions, Hecke-type double sums, lacunary series}
 
 \begin{document}
 \begin{abstract}
-We study six of the third order mock theta functions, each multiplied by a natural infinite product. We show that the coefficients of these products are sums of a real character over those divisors of an integer $D$ that lie below a multiple of $\sqrt D$. As a consequence, almost all of the coefficients vanish, at a rate governed by the Erd\H{o}s multiplication table problem. For each of $f,\phi,\psi,\omega,\nu,\rho$ the number of nonzero coefficients up to $x$ has exact order $x(\log x)^{-\delta}(\log\log x)^{-3/2}$, where $\delta=1-\frac{1+\log\log2}{\log2}=0.0860\ldots$. This follows from a general theorem on truncated divisor sums of real characters. For $(q;q)_\infty\nu(q)$ we show that the almost alternating sign pattern suggested by numerical data of Kalita, Kundu, Storzer and Wang does not persist, and we confirm their observation that the coefficients take every integer value infinitely often.
+Let $\chi$ be a nonprincipal real character and $0<\kappa<1$. We show that the number of integers $D\le x$ for which $\sum_{d\mid D,\ d^2<\kappa D}\chi(d)\neq0$ has exact order $x(\log x)^{-\delta}(\log\log x)^{-3/2}$, where $\delta=1-\frac{1+\log\log2}{\log2}=0.0860\ldots$ is the exponent in the Erd\H{o}s multiplication table problem. Unlike earlier applications of Ford's theorem, these sums have signs, and nonvanishing depends on cancellation. The upper bound needs a new estimate for integers without small prime factors that have a divisor in a long interval, and the lower bound holds for linear combinations of such sums. As an application, six third order mock theta functions $f,\phi,\psi,\omega,\nu,\rho$, each multiplied by a natural infinite product, are Hecke-type double sums attached to the split form $xy$. Their coefficients are truncated character sums of this kind, so the number of nonzero coefficients up to $x$ has the same exact order. For $(q;q)_\infty\nu(q)$ we show that the almost alternating sign pattern suggested by numerical data of Kalita, Kundu, Storzer and Wang does not persist, and we confirm their observation that the coefficients take every integer value infinitely often.
 \end{abstract}
 \maketitle
 
@@ -41,6 +41,13 @@ A third source is the fact that few integers have a divisor close to their squar
 Chen \cite{Chen} used Ford's work to show that almost all coefficients of a certain half Lerch sum vanish, and Tian and Zhou \cite{TZ} extended this to a family of half Appell sums. In those examples the coefficients count divisors in an interval.
 
 In this paper we show that third order mock theta functions, multiplied by infinite products, are lacunary for a related reason. Here the coefficients are sums of a real character over many divisors, and the cancellation in these sums plays an essential part.
+
+\subsection{Norm forms and the split case}
+It is useful to place these results within the theory of indefinite theta series. By the work of Andrews, Dyson and Hickerson \cite{ADH}, Zwegers \cite{Zwegers} and Hickerson and Mortenson \cite{HM}, a product of a mock theta function with a suitable theta quotient is often a Hecke-type double sum. Such a sum runs over the lattice points of an indefinite binary quadratic form $Q$ in a cone, with signs. When the discriminant of $Q$ is not a square, $Q$ is a norm form of a real quadratic field. The cone can then be taken to be a fundamental domain for the units, so the coefficients are sums of a Hecke character over ideals of given norm. This is the situation for $\sigma(q)$ in \cite{ADH}. The coefficients are then multiplicative up to finitely many local factors. Questions of lacunarity reduce to counting the integers represented by norm forms, and the answer, of order $x(\log x)^{-\alpha}$ with some $\alpha>0$ such as $\alpha=\frac12$, goes back to Landau and Bernays \cite{Bernays} and is covered in great generality by Serre \cite{Serre76}.
+
+The six series in this paper belong to the other case. In Section \ref{sec:formulas} each of them becomes a signed sum over the factorizations $D=de$, restricted to a cone such as $e\ge3d$. So the relevant form is the \emph{split} form $xy$, whose discriminant is a square. This form has no infinite group of automorphs, so the cone cannot be absorbed by a unit group. The coefficients are therefore truncated divisor sums, not multiplicative functions, and the results on norm forms just mentioned do not apply. Instead the multiplication table exponent $\delta$ appears, and it differs from the exponents $\alpha$ that occur for non-split norm forms.
+
+The half Lerch and half Appell sums of \cite{Chen,TZ} are also split. In those examples, however, every term is positive, so a coefficient vanishes exactly when an interval contains no divisor, and Ford's theorem \cite{Ford} applies directly. In our setting the terms carry the signs $\chi(d)$. A coefficient may vanish although many divisors lie in the range, and it may be nonzero only because of a single isolated divisor. Both bounds therefore need new arguments, which we describe in Section~\ref{ssec:ideas}. Our main analytic result, Theorem \ref{thm:char} below, is a statement about such sums for an arbitrary nonprincipal real character, independent of mock theta functions.
 
 \subsection{The six functions}
 For $n\ge0$ let $(a;q)_n=\prod_{j=0}^{n-1}(1-aq^j)$, and let $(a;q)_\infty=\prod_{j\ge0}(1-aq^j)$, where $|q|<1$. We consider the functions
@@ -119,14 +126,16 @@ Let $V(n)$ be the coefficient of $q^n$ in $(q;q)_\infty\nu(q)$.
 
 So the almost alternating pattern does not persist for $k=2$. Their question still has an affirmative answer in this case, but only in a degenerate sense: almost all blocks contain no positive and no negative terms. The density of nonzero coefficients decays very slowly, which helps to explain why an alternating pattern is visible for small $n$.
 
-\subsection{Ideas of the proofs}
+\subsection{Ideas of the proofs}\label{ssec:ideas}
 \emph{Upper bound.} Let $y=\sqrt{\kappa D}$. Suppose that a prime $\ell$ with $\chi(\ell)=-1$ divides $D$ exactly once. Then the divisors of $D$ fall into pairs $d,\ell d$ with $\chi(\ell d)=-\chi(d)$. Such a pair cancels in the sum over divisors below $y$, unless $d<y\le\ell d$. So if the sum is nonzero, then $D/\ell$ has a divisor in the interval $[y/\ell,y)$, and Ford's theorem says that this is rare.
 
 The difficulty is that $\ell$ is not bounded. We therefore need a version of Ford's theorem for integers without small prime factors. For intervals $(y,2y]$ such a result, uniform and sharp, is due to Ford \cite{FordRough}. Our intervals are longer: the ratio of their endpoints is at least $\ell$. Covering them by intervals of the form $(y,2y]$ would lose a factor of about $\log\ell$, which is too much. Instead we prove a suitable upper bound (Proposition \ref{prop:rough}), which we deduce from Ford's original theorem in \cite{Ford}.
 
 \emph{Lower bound.} We follow the strategy of \cite{Ford2} and consider integers $D=ap_1p_2$, where $p_1,p_2$ are large primes and $a$ is much smaller. For fixed $a$, the character sum is a step function of the ratio $p_2/p_1$. It may vanish because of cancellation, but \emph{a step function that jumps at a point is nonzero on at least one side of that point}. It therefore suffices to find many well separated jumps. These come from divisors of $a$ that are isolated from the other divisors. To show that there are enough of them, we replace the estimate for uniform order statistics used in \cite{Ford2} by a short argument with cyclic rotations.
 
-\emph{Related work.} For the M\"obius function in place of $\chi$, an analogous result on the sums $\sum_{d\mid n,\,d\le y}\mu(d)$ is stated as an unpublished theorem of Ford in \cite[Theorem 7.7]{FordNotes}. Moments of sums of real characters over the divisors in an interval $(y/2,y]$ are studied in \cite{GKM}.
+\emph{Related work.} For the M\"obius function in place of $\chi$, an analogous result on the sums $\sum_{d\mid n,\,d\le y}\mu(d)$ is stated as an unpublished theorem of Ford in \cite[Theorem 7.7]{FordNotes}. There the pairing $d\leftrightarrow pd$ can use any prime $p\,\|\,n$, while for a real character only the primes with $\chi(p)=-1$ are available. This is what forces us to work with integers without small prime factors. Moments of sums of real characters over the divisors in an interval $(y/2,y]$ are studied in \cite{GKM}.
+
+Integers from restricted sets that have a divisor in an interval have been counted before. Ford \cite{FordRough} treats integers without prime factors below $w$ and intervals $(y,2y]$, uniformly in $w$. Koukoulopoulos \cite{KouShifted} treats shifted primes, and Schlitt \cite{Schlitt} treats integers whose prime factors lie in a set of primes of positive relative density, again for intervals $(y,2y]$. None of these results covers the case we need in Proposition \ref{prop:rough}: integers without prime factors below $w$, and intervals $(ye^{-\sigma},y]$ with $e^\sigma\ge w$, with a saving of the full factor $1/\log w$.
 
 \subsection{Notation and organization}
 The letters $p$ and $\ell$, with or without subscripts, denote primes. We write $A\ll B$, or $A=O(B)$, if $|A|\le CB$ for some constant $C$, and $A\asymp B$ if both $A\ll B$ and $B\ll A$. Constants are absolute unless we say otherwise, and a subscript as in $\ll_\chi$ indicates a dependence. The letter $c$ in $\exp(-c\sqrt{\log X})$ and similar expressions is a positive absolute constant that may change from line to line. We write $\tau(n)$ for the number of divisors of $n$, $\mu$ for the M\"obius function, $\one_E$ for the indicator of a condition $E$, $\log_2$ for the logarithm to base $2$, and $\operatorname{meas}$ for Lebesgue measure. Probability and expectation are denoted by $\P$ and $\E$, and $\E[X;\,A]$ means $\E[X\one_A]$. Finally, $P^+(n)$ and $P^-(n)$ are the largest and smallest prime factors of $n$, with $P^+(1)=1$ and $P^-(1)=\infty$.
@@ -676,6 +685,7 @@ Xiong also conjectured that the number of $n\le X$ with $h(n)=1$ is of order $\s
 
 \begin{thebibliography}{99}
 \bibitem{ADH} G. E. Andrews, F. J. Dyson and D. Hickerson, Partitions and indefinite quadratic forms, Invent. Math. 91 (1988), 391--407.
+\bibitem{Bernays} P. Bernays, \"Uber die Darstellung von positiven, ganzen Zahlen durch die primitiven, bin\"aren quadratischen Formen einer nicht-quadratischen Diskriminante, Dissertation, G\"ottingen, 1912.
 \bibitem{Chen} S.-C. Chen, Vanishing of the coefficients of a half Lerch sum, Int. J. Number Theory 15 (2019), 251--263.
 \bibitem{Ford} K. Ford, The distribution of integers with a divisor in a given interval, Ann. of Math. (2) 168 (2008), 367--433.
 \bibitem{Ford2} K. Ford, Integers with a divisor in $(y,2y]$, in: Anatomy of Integers, CRM Proc. Lecture Notes 46, Amer. Math. Soc., 2008, 65--80.
@@ -685,10 +695,14 @@ Xiong also conjectured that the number of $n\le X$ with $h(n)=1$ is of order $\s
 \bibitem{HT} R. R. Hall and G. Tenenbaum, Divisors, Cambridge Tracts in Math. 90, Cambridge Univ. Press, 1988.
 \bibitem{HM} D. Hickerson and E. Mortenson, Hecke-type double sums, Appell--Lerch sums, and mock theta functions, I, Proc. Lond. Math. Soc. (3) 109 (2014), 382--422.
 \bibitem{KKSW} J. Kalita, D. Kundu, M. Storzer and X. Wang, On a conjecture of Andrews and almost alternating sign patterns, arXiv:2607.01210.
+\bibitem{KouShifted} D. Koukoulopoulos, Divisors of shifted primes, Int. Math. Res. Not. IMRN 2010, no. 24, 4585--4627.
 \bibitem{MT} H. Maier and G. Tenenbaum, On the set of divisors of an integer, Invent. Math. 76 (1984), 121--128.
+\bibitem{Schlitt} J. Schlitt, Multiplication tables for integers with restricted prime factors, arXiv:2603.19212.
+\bibitem{Serre76} J.-P. Serre, Divisibilit\'e de certaines fonctions arithm\'etiques, Enseign. Math. (2) 22 (1976), 227--260.
 \bibitem{Serre} J.-P. Serre, Quelques applications du th\'eor\`eme de densit\'e de Chebotarev, Inst. Hautes \'Etudes Sci. Publ. Math. 54 (1981), 123--201.
 \bibitem{TZ} M.-J. Tian and N. H. Zhou, Restricted divisor functions and half Appell sums in higher-level, arXiv:2509.06032.
 \bibitem{Watson} G. N. Watson, The final problem: an account of the mock theta functions, J. London Math. Soc. 11 (1936), 55--80.
 \bibitem{Xiong} X. Xiong, Small values of coefficients of a half Lerch sum, Int. J. Number Theory 13 (2017), 2461--2470.
+\bibitem{Zwegers} S. Zwegers, Mock theta functions, Ph.D. thesis, Universiteit Utrecht, 2002.
 \end{thebibliography}
 \end{document}
